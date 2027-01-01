@@ -189,8 +189,8 @@
 				LastUpgradeCheck = 1130;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = 7KWTGL2ZDY;
 						LastSwiftMigration = 1250;
-						DevelopmentTeam = "7KWTGL2ZDY";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -454,7 +454,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "7KWTGL2ZDY";
+				DEVELOPMENT_TEAM = 7KWTGL2ZDY;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = memoir/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
@@ -490,7 +490,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "7KWTGL2ZDY";
+				DEVELOPMENT_TEAM = 7KWTGL2ZDY;
 				INFOPLIST_FILE = memoir/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
