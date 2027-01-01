@@ -8,17 +8,32 @@ const STORYBOOK_ENABLED = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === "true";
 const config = getSentryExpoConfig(__dirname);
 
 // -----------------------------------------------------------------------------
-// Firebase / Expo SDK 53: allow “.cjs” files and use classic Node “exports”
-// resolution so Firebase sub‑packages are bundled correctly.
+// Firebase: allow “.cjs” files so its sub-packages are bundled correctly.
 // -----------------------------------------------------------------------------
 config.resolver.sourceExts = config.resolver.sourceExts || [];
 if (!config.resolver.sourceExts.includes("cjs")) {
   config.resolver.sourceExts.push("cjs");
 }
 
-// Disable the new, stricter “package.json exports” resolution until every
-// dependency (Firebase, React‑Native‑WebView, etc.) ships full export maps.
-config.resolver.unstable_enablePackageExports = false;
+// RN 0.88 以降は package.json の exports 経由でしか解決できないモジュール
+// （react-native/setup-env など）があるため有効にする。
+config.resolver.unstable_enablePackageExports = true;
+
+// Firebase v9 は exports 解決だと @firebase/app が二重に読み込まれるため従来の解決に固定
+const upstreamResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  const isFirebase =
+    /^@?firebase(\/|$)/.test(moduleName) ||
+    /node_modules\/@?firebase\//.test(context.originModulePath);
+  const ctx = isFirebase
+    ? { ...context, unstable_enablePackageExports: false }
+    : context;
+  return (upstreamResolveRequest ?? context.resolveRequest)(
+    ctx,
+    moduleName,
+    platform,
+  );
+};
 
 // -----------------------------------------------------------------------------
 // That’s it – export the tweaked config.
