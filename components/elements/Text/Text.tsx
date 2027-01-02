@@ -52,7 +52,9 @@ const enhanceStyle = (style: TextStyle, props: Props) => {
   };
 
   if (Platform.OS === "android") {
-    r.fontWeight = undefined;
+    // フォントはどちらも Bold のみ。expo-font 58 以降は太さを指定しないと 400 として扱われ、
+    // フォントに無い文字（RobotoCondensed の日本語など）が細字で表示されるため明示する
+    r.fontWeight = "700";
   }
 
   return r;

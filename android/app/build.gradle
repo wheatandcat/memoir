@@ -94,7 +94,7 @@ android {
         applicationId 'com.wheatandcat.memoir'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1798779
+        versionCode 1798784
         versionName "1.9.5"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
