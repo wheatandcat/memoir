@@ -19,6 +19,7 @@ afterAll(() => {
 jest.mock("expo-notifications", () => ({
   ...jest.requireActual("expo-notifications"),
   getAllScheduledNotificationsAsync: () => [],
+  setNotificationHandler: jest.fn(),
 }));
 
 jest.mock("firebase/auth", () => ({

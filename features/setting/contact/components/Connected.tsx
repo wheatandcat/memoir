@@ -1,6 +1,7 @@
 import Text from "@/components/elements/Text";
 import View from "@/components/elements/View";
 import theme from "@/config/theme";
+import { headerRightOptions } from "@/lib/headerRight";
 import { useUserStore } from "@/store/userStore";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
@@ -84,20 +85,13 @@ const Connected: React.FC = () => {
           headerStyle: {
             backgroundColor: theme().color.primary.main,
           },
-          unstable_headerRightItems: () => [
-            {
-              type: "custom",
-              // iOS 26 の Liquid Glass の背景を出さず、Expo 54 までの見た目を維持する
-              hidesSharedBackground: true,
-              element: (
-                <View pr={2} mr={1}>
-                  <TouchableOpacity onPress={onContact}>
-                    <Text>送信</Text>
-                  </TouchableOpacity>
-                </View>
-              ),
-            },
-          ],
+          ...headerRightOptions(
+            <View pr={2} mr={1}>
+              <TouchableOpacity onPress={onContact}>
+                <Text>送信</Text>
+              </TouchableOpacity>
+            </View>,
+          ),
         }}
       />
       <Page

@@ -148,13 +148,9 @@ const useFirebaseAuth = (login = false, errorCallback?: () => void) => {
 
   const firebaseLogin = useCallback(
     async (credential: OAuthCredential) => {
-      const data = await signInWithCredential(appAuth, credential).catch(
-        (error: any) => {
-          console.log("firebaseLogin error:", error);
-        },
-      );
-
-      console.log("data:", data);
+      await signInWithCredential(appAuth, credential).catch((error: any) => {
+        console.log("firebaseLogin error:", error);
+      });
 
       const ok = await setSession(true);
 

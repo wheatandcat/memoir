@@ -11,7 +11,7 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "customConditions": [],
+    "customConditions": ["react-native-legacy-deep-imports"],
     "typeRoots": ["node_modules/@types", "@types"]
   },
   "exclude": ["node_modules", "scripts/send-metrics"],
