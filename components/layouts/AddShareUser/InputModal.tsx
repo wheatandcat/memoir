@@ -87,6 +87,7 @@ const InputModal: FC<Props> = (props) => {
       }}
       buttonTitle={buttonTitle()}
       height={height()}
+      avoidKeyboard
       disabledButton={disabledButton()}
       onPress={onPress}
     >
