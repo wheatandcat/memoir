@@ -6,6 +6,7 @@ import theme from "@/config/theme";
 import type React from "react";
 import type { FC } from "react";
 import {
+  KeyboardAvoidingView,
   Modal,
   Platform,
   ScrollView,
@@ -22,6 +23,8 @@ export type Props = {
   buttonTitle?: string;
   disabledButton?: boolean;
   height?: number;
+  /** ソフトウェアキーボードの表示中、モーダルをキーボードの上に収める */
+  avoidKeyboard?: boolean;
   onClose: () => void;
   onPress?: () => void;
   children: React.ReactNode;
@@ -53,41 +56,47 @@ const AppModal: FC<Props> = (props) => {
         testID={props.testID}
       >
         <View style={overlayStyle}>
-          <View style={style}>
-            <View p={3} style={styles.header}>
-              <View style={styles.close}>
-                <IconButton name="close" onPress={props.onClose} />
+          <KeyboardAvoidingView
+            behavior="padding"
+            enabled={Boolean(props.avoidKeyboard)}
+            style={styles.keyboardAvoiding}
+          >
+            <View style={style}>
+              <View p={3} style={styles.header}>
+                <View style={styles.close}>
+                  <IconButton name="close" onPress={props.onClose} />
+                </View>
+                <View style={styles.title}>
+                  {props.titleElement ? (
+                    <>{props.titleElement}</>
+                  ) : (
+                    <View>
+                      <Text variants="middle" textAlign="center">
+                        {props.title}
+                      </Text>
+                    </View>
+                  )}
+                </View>
               </View>
-              <View style={styles.title}>
-                {props.titleElement ? (
-                  <>{props.titleElement}</>
-                ) : (
-                  <View>
-                    <Text variants="middle" textAlign="center">
-                      {props.title}
-                    </Text>
-                  </View>
-                )}
-              </View>
+              <ScrollView
+                keyboardShouldPersistTaps="always"
+                removeClippedSubviews
+              >
+                <View px={3}>{props.children}</View>
+              </ScrollView>
+              {Boolean(props.buttonTitle) && (
+                <View mx={3} mb={3}>
+                  <Button
+                    title={props.buttonTitle || ""}
+                    size="lg"
+                    onPress={() => props.onPress?.()}
+                    disabled={props.disabledButton}
+                    loading={props.loading}
+                  />
+                </View>
+              )}
             </View>
-            <ScrollView
-              keyboardShouldPersistTaps="always"
-              removeClippedSubviews
-            >
-              <View px={3}>{props.children}</View>
-            </ScrollView>
-            {Boolean(props.buttonTitle) && (
-              <View mx={3} mb={3}>
-                <Button
-                  title={props.buttonTitle || ""}
-                  size="lg"
-                  onPress={() => props.onPress?.()}
-                  disabled={props.disabledButton}
-                  loading={props.loading}
-                />
-              </View>
-            )}
-          </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
     </View>
@@ -105,14 +114,18 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
+    paddingHorizontal: theme().space(2),
+  },
+  keyboardAvoiding: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: theme().space(2),
   },
   root: {
     width: "100%",
     backgroundColor: theme().color.background.light,
     borderRadius: 30,
+    maxHeight: "100%",
 
     position: "relative",
     ...Platform.select({
